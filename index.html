@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Srishti 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.buttons {
+  position: relative;
+  height: 140px;
+  margin-top: 20px;
+}
+
+button {
+  position: absolute;
+  padding: 12px 24px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+}
+
+#yes {
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  left: 20%;
+  top: 80px;
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  color: #ff4d6d;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hey Srishti 😘</h1>
+  <p>Will you be my Valentine? 💕</p>
+
+  <div class="buttons" id="area">
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 💔</button>
+  </div>
+
+  <div class="result" id="result">
+    Yayyy Srishti!! 💖🥰<br>
+    You were never escaping 😌
+  </div>
+</div>
+
+<audio id="sound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-bells-notification-937.mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const area = document.getElementById("area");
+const result = document.getElementById("result");
+const sound = document.getElementById("sound");
+
+let yesScale = 1;
+
+function moveNo() {
+  noBtn.classList.add("shake");
+
+  setTimeout(() => {
+    noBtn.classList.remove("shake");
+
+    const maxX = area.clientWidth - noBtn.offsetWidth;
+    const maxY = area.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    yesScale += 0.08;
+    yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+  }, 300);
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.addEventListener("click", () => {
+  result.style.display = "block";
+  sound.play();
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+});
+</script>
+
+</body>
+</html>
